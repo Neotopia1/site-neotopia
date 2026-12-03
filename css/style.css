@@ -182,13 +182,20 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .formation { grid-template-columns: 1fr; } }
 
 /* ---------- Équipe ---------- */
-.equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2.2rem; }
-.membre { text-align: center; background: #fff; border-radius: var(--rayon); padding: 1.6rem 1.2rem; box-shadow: var(--ombre); }
-.initiales { width: 76px; height: 76px; margin: 0 auto .9rem; border-radius: 50%; background: var(--canard); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1.4rem; letter-spacing: .02em; }
-.membre:nth-child(2n) .initiales { background: var(--nuit); }
-.membre h3 { font-size: 1.05rem; margin-bottom: .25rem; }
-.membre p { margin: 0; font-size: .9rem; color: var(--gris); }
-.collectif { margin-top: 1.8rem; font-size: 1.02rem; }
+.carrousel { position: relative; margin-top: 2.2rem; }
+.equipe { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; list-style: none; margin: 0; padding: .4rem .2rem 1.2rem; scrollbar-width: thin; scrollbar-color: var(--eau) transparent; }
+.membre { flex: 0 0 250px; scroll-snap-align: start; text-align: center; background: #fff; border-radius: var(--rayon); padding: 1.2rem 1rem 1.1rem; box-shadow: var(--ombre); }
+.membre img, .photo-attente { display: block; width: 150px; height: 150px; margin: 0 auto .9rem; border-radius: 50%; object-fit: cover; border: 4px solid var(--eau); }
+.photo-attente { display: grid; place-items: center; background: var(--eau-clair); color: var(--canard); font-weight: 800; font-size: 2.6rem; box-sizing: border-box; }
+.prenom { font-weight: 700; color: var(--nuit); font-size: 1.05rem; }
+.membre h3 { font-size: 1.08rem; margin: 0 0 .2rem; }
+.membre .fonction { margin: 0 0 .7rem; font-size: .88rem; font-weight: 700; color: var(--canard); }
+.membre .motivation { margin: 0; font-size: .86rem; font-style: italic; color: var(--gris); line-height: 1.5; }
+.carrousel-fleche { position: absolute; top: 42%; transform: translateY(-50%); z-index: 2; width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 0; background: var(--nuit); color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; box-shadow: var(--ombre); font-family: inherit; }
+.carrousel-fleche:hover { background: var(--canard); }
+.carrousel-fleche.precedent { left: -1.2rem; }
+.carrousel-fleche.suivant { right: -1.2rem; }
+@media (max-width: 700px) { .membre { flex-basis: 78%; } .membre img, .photo-attente { width: 120px; height: 120px; } .carrousel-fleche { display: none; } }
 
 /* ---------- Partenaires ---------- */
 .partenaires { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; margin-top: 2rem; padding: 0; list-style: none; }
