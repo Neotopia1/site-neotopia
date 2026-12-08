@@ -1,0 +1,22 @@
+Mise à jour du site Neotopia – page Animations (8 décembre 2026)
+
+À déposer sur GitHub (dépôt site-neotopia) : Add file > Upload files,
+glisser TOUT le contenu de ce dossier (pas le dossier lui-même), puis Commit changes.
+
+Contenu :
+- index.html : section Animations de l'accueil simplifiée (4 familles + liens) , rôles du bureau sous les photos de l'équipe, texte du bloc Adhérer
+- animations.html : NOUVELLE page avec le détail de chaque animation, image et tarif
+- css/style.css : styles ajoutés (fin du fichier)
+- sitemap.xml : ajout de la nouvelle page
+- images/animations/ : un visuel par animation (provisoires « Photo à venir », sauf la sortie nature)
+- images/partenaires/ : logos (déjà livrés le 8/12, redonnés par sécurité)
+
+Remplacer une photo provisoire : déposer une photo (format paysage, environ 1200 x 750 px,
+JPG) portant EXACTEMENT le même nom dans images/animations/ (ex. compostage.jpg).
+Pas besoin de toucher au code. Penser à flouter les visages d'enfants.
+
+Catalogue EEDD (PDF) : quand il est prêt, le déposer dans un dossier documents/
+(ex. documents/catalogue-eedd.pdf) et demander la mise à jour du lien
+(dans animations.html, chercher « CATALOGUE »).
+
+Ne pas déposer de fichier CNAME (domaine à remettre seulement après validation du CA).
