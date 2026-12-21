@@ -18,6 +18,9 @@
   <link rel="icon" href="images/logo-neotopia-cartouche.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=5">
+  <!-- Protection des photos : pas de clic droit ni de glisser-déposer sur les images -->
+  <style>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}</style>
+  <script>document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});</script>
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
