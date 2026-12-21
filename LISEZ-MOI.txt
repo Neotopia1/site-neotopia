@@ -1,22 +1,19 @@
-Mise à jour du site Neotopia – page Animations (8 décembre 2026)
+Mise à jour du site Neotopia : nouveau logo (21/12/2026)
 
-À déposer sur GitHub (dépôt site-neotopia) : Add file > Upload files,
-glisser TOUT le contenu de ce dossier (pas le dossier lui-même), puis Commit changes.
+Fichiers modifiés ou ajoutés :
+- index.html et animations.html : nouveau logo dans l'en-tête et le pied de page, nouvelle icône d'onglet
+- css/style.css : logo agrandi (104 px en-tête, 84 px sur téléphone, 84 px pied de page)
+- images/logo-neotopia.svg : le logo (pointillés affinés)
+- images/sante-mobile.jpg, images/atelier-les-temps-des.jpg, images/eedd-sortie.jpg, images/animations/sortie-nature.jpg : photos du pôle santé et photos avec filigrane, remises dans le bon dossier
+- images/favicon-neotopia.svg, images/favicon-48.png, images/apple-touch-icon.png : icônes d'onglet et de téléphone
 
-Contenu :
-- index.html : section Animations de l'accueil simplifiée (4 familles + liens) , rôles du bureau sous les photos de l'équipe, texte du bloc Adhérer
-- animations.html : NOUVELLE page avec le détail de chaque animation, image et tarif
-- css/style.css : styles ajoutés (fin du fichier)
-- sitemap.xml : ajout de la nouvelle page
-- images/animations/ : un visuel par animation (provisoires « Photo à venir », sauf la sortie nature)
-- images/partenaires/ : logos (déjà livrés le 8/12, redonnés par sécurité)
+Dépôt sur GitHub (dépôt site-neotopia) :
+1. Dézipper ce fichier sur l'ordinateur.
+2. Sur la page du dépôt, cliquer sur « Add file » puis « Upload files ».
+3. Glisser EN UNE FOIS index.html, animations.html et les dossiers css et images (pas ce fichier LISEZ-MOI).
+4. En bas, cliquer sur « Commit changes ».
+5. Attendre 1 à 2 minutes, puis vérifier https://neotopia1.github.io/site-neotopia/ (Ctrl+F5 pour recharger).
 
-Remplacer une photo provisoire : déposer une photo (format paysage, environ 1200 x 750 px,
-JPG) portant EXACTEMENT le même nom dans images/animations/ (ex. compostage.jpg).
-Pas besoin de toucher au code. Penser à flouter les visages d'enfants.
+L'ancien fichier images/logo-neotopia-cartouche.svg peut rester dans le dépôt : il n'est plus utilisé par ces deux pages.
 
-Catalogue EEDD (PDF) : quand il est prêt, le déposer dans un dossier documents/
-(ex. documents/catalogue-eedd.pdf) et demander la mise à jour du lien
-(dans animations.html, chercher « CATALOGUE »).
-
-Ne pas déposer de fichier CNAME (domaine à remettre seulement après validation du CA).
+Important : glisser les dossiers css et images eux-mêmes, pas leur contenu. Sinon les photos atterrissent à la racine du dépôt et ne s'affichent pas.
