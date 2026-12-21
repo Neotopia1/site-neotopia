@@ -1,19 +1,40 @@
-Mise à jour du site Neotopia : nouveau logo (21/12/2026)
+Mise à jour du site Neotopia, 21/12/2026 : nouveau logo, bandeau « Projet à soutenir », fonds de saison
 
-Fichiers modifiés ou ajoutés :
-- index.html et animations.html : nouveau logo dans l'en-tête et le pied de page, nouvelle icône d'onglet
-- css/style.css : logo agrandi (104 px en-tête, 84 px sur téléphone, 84 px pied de page)
-- images/logo-neotopia.svg : le logo (pointillés affinés)
-- images/sante-mobile.jpg, images/atelier-les-temps-des.jpg, images/eedd-sortie.jpg, images/animations/sortie-nature.jpg : photos du pôle santé et photos avec filigrane, remises dans le bon dossier
-- images/favicon-neotopia.svg, images/favicon-48.png, images/apple-touch-icon.png : icônes d'onglet et de téléphone
+CE QUI CHANGE
+- Nouveau logo (pointillés affinés), agrandi et centré dans l'en-tête ; aussi dans le pied de page.
+- Nouvelle icône d'onglet et icône sur téléphone (la libellule).
+- Bandeau « Projet à soutenir » en rouge terre (#A34661) en haut de l'accueil, vers la collecte santé mobile du SDH.
+- Bouton rond « Soutenir la collecte » sous l'unité de santé mobile, et logo SDH des partenaires relié à la collecte.
+  -> Ces 3 liens sont PROVISOIRES (page HelloAsso du SDH). Pour les remplacer : chercher LIEN-COLLECTE dans index.html (3 endroits).
+- Photo de fond de l'accueil qui change selon la saison, avec un voile noir léger :
+  hiver (déc.-fév.) sapin · printemps (mars-mai) véronique · été (juin-août) tilleul · automne (sept.-nov.) hêtre pourpre.
+- Photos du pôle santé et photos avec filigrane remises dans le bon dossier (images/).
 
-Dépôt sur GitHub (dépôt site-neotopia) :
-1. Dézipper ce fichier sur l'ordinateur.
-2. Sur la page du dépôt, cliquer sur « Add file » puis « Upload files ».
-3. Glisser EN UNE FOIS index.html, animations.html et les dossiers css et images (pas ce fichier LISEZ-MOI).
-4. En bas, cliquer sur « Commit changes ».
-5. Attendre 1 à 2 minutes, puis vérifier https://neotopia1.github.io/site-neotopia/ (Ctrl+F5 pour recharger).
+DÉPÔT SUR GITHUB, DOSSIER PAR DOSSIER (méthode la plus sûre)
+0. Clic droit sur le zip > « Extraire tout… » > « Extraire ». Travailler dans le dossier extrait.
+   Ne pas glisser les fichiers depuis le zip ouvert par double-clic : GitHub les refuse.
+   Si une erreur apparaît, fermer l'onglet GitHub et recommencer sur une page neuve.
 
-L'ancien fichier images/logo-neotopia-cartouche.svg peut rester dans le dépôt : il n'est plus utilisé par ces deux pages.
+1. Accueil du dépôt site-neotopia > « Add file » > « Upload files »
+   Glisser : index.html et animations.html > « Commit changes ».
 
-Important : glisser les dossiers css et images eux-mêmes, pas leur contenu. Sinon les photos atterrissent à la racine du dépôt et ne s'affichent pas.
+2. Cliquer sur le dossier « css » du dépôt > « Add file » > « Upload files »
+   Glisser : style.css > « Commit changes ».
+
+3. Revenir au dépôt, cliquer sur le dossier « images » > « Add file » > « Upload files »
+   Glisser les 11 fichiers du dossier images extrait (PAS le sous-dossier animations) :
+   logo-neotopia.svg, favicon-neotopia.svg, favicon-48.png, apple-touch-icon.png,
+   fond-hiver-sapin.jpg, fond-printemps-veronique.jpg, fond-ete-tilleul.jpg, fond-automne-hetre.jpg,
+   sante-mobile.jpg, atelier-les-temps-des.jpg, eedd-sortie.jpg
+   > « Commit changes ».
+
+4. Dans « images », cliquer sur le dossier « animations » > « Add file » > « Upload files »
+   Glisser : sortie-nature.jpg > « Commit changes ».
+
+5. Attendre 1 à 2 minutes, puis ouvrir https://neotopia1.github.io/site-neotopia/ et faire Ctrl+F5.
+
+MÉNAGE CONSEILLÉ (facultatif)
+Ces fichiers sont à la racine du dépôt par erreur et ne servent à rien (ils sont visibles publiquement) :
+atelier-les-temps-des.jpg, eedd-sortie.jpg, sante-mobile.jpg, sortie-nature.jpg, mise-a-jour-pole-sante.zip,
+apercu-equipe-v2.png, LISEZ-MOI.txt.
+Pour en supprimer un : l'ouvrir > « … » en haut à droite > « Delete file » > « Commit changes ».

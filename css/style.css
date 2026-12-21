@@ -81,9 +81,10 @@ p { margin: 0 0 1em; }
   position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.97);
   border-bottom: 3px solid var(--canard); backdrop-filter: blur(6px);
 }
-.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 116px; }
-.entete .logo img { height: 104px; width: auto; }
-@media (max-width: 600px) { .entete .logo img { height: 84px; } }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 160px; }
+.entete .logo { padding: .6rem 0 1.6rem; }
+.entete .logo img { height: 150px; width: auto; display: block; }
+@media (max-width: 600px) { .entete .logo img { height: 104px; } }
 .menu ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; }
 .menu a { display: block; padding: .5rem .8rem; border-radius: 999px; color: var(--nuit); font-weight: 600; font-size: .95rem; text-decoration: none; }
 .menu a:hover { background: var(--eau-clair); color: var(--nuit); }
@@ -239,7 +240,7 @@ p { margin: 0 0 1em; }
 /* ---------- Pied de page ---------- */
 .pied { background: #fff; border-top: 3px solid var(--canard); padding: 2.4rem 0; font-size: .9rem; color: var(--gris); }
 .pied .conteneur { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
-.pied img { height: 84px; width: auto; }
+.pied img { height: 110px; width: auto; }
 .pied nav a { margin-right: 1.2rem; color: var(--nuit); font-weight: 600; }
 
 /* ---------- Pages légales ---------- */
@@ -308,3 +309,45 @@ p { margin: 0 0 1em; }
 .appel a[href^="tel"] { white-space: nowrap; }
 .catalogue + .appel { margin-bottom: clamp(3rem, 6vw, 5rem); }
 .membre .role-bureau { display: inline-block; margin: -.3rem 0 .6rem; padding: .25rem .8rem; border-radius: 999px; background: var(--nuit); color: #fff; font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ---------- Flash info (collecte santé mobile) ---------- */
+.flash-info { background: var(--soleil); color: var(--nuit); }
+.flash-info .conteneur { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.2rem; padding-top: .8rem; padding-bottom: .8rem; }
+.flash-etiquette { background: var(--nuit); color: #fff; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; padding: .3rem .7rem; border-radius: 999px; }
+.flash-info p { margin: 0; flex: 1 1 28rem; font-size: .98rem; line-height: 1.45; }
+.flash-lien { background: var(--nuit); color: #fff; font-weight: 700; text-decoration: none; padding: .55rem 1.1rem; border-radius: 999px; white-space: nowrap; }
+.flash-lien:hover { background: var(--canard); color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Bouton rond vers la collecte (pôle santé) */
+.rond-collecte { display: inline-flex; align-items: center; gap: .55rem; margin-top: .7rem; font-weight: 700; color: var(--nuit); text-decoration: none; }
+.rond-collecte .rond { display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--soleil); color: var(--nuit); font-size: 1.1rem; transition: transform .2s, background .2s; }
+.rond-collecte:hover .rond { background: var(--nuit); color: #fff; transform: translateX(3px); }
+.rond-collecte:hover { color: var(--canard); }
+
+/* ---------- Accueil : photo de fond selon la saison, voile noir neutre ----------
+   Hiver (déc.-fév.) : sapin · Printemps (mars-mai) : véronique (photo retournée pour que les fleurs soient à droite du texte) · Été (juin-août) : tilleul · Automne (sept.-nov.) : hêtre pourpre.
+   La saison est posée par un petit script dans <head> (attribut data-saison). Sans JavaScript : sapin. */
+.accueil {
+  --voile: linear-gradient(110deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.42) 50%, rgba(0,0,0,.12) 100%);
+  --voile-hiver: linear-gradient(110deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.15) 100%); /* sapin plus lumineux : voile un peu plus dense à gauche */
+  background: var(--voile-hiver), url("../images/fond-hiver-sapin.jpg") center / cover no-repeat;
+  background-color: var(--nuit);
+}
+html[data-saison="printemps"] .accueil { background-image: var(--voile), url("../images/fond-printemps-veronique.jpg"); background-position: 0 0, center 30%; }
+html[data-saison="ete"] .accueil { background-image: var(--voile), url("../images/fond-ete-tilleul.jpg"); }
+html[data-saison="automne"] .accueil { background-image: var(--voile), url("../images/fond-automne-hetre.jpg"); }
+
+/* Bandeau « Projet à soutenir » en rouge terre (#A34661, couleur de la charte) */
+.flash-info { background: #A34661; color: #fff; }
+.flash-info strong { color: #fff; }
+.flash-etiquette { background: #FFDDD2; color: #A34661; }
+.flash-lien { background: #fff; color: #A34661; }
+.flash-lien:hover { background: var(--nuit); color: #fff; }
+
+/* Logo centré dans l'espace libre à gauche du menu (écrans larges) */
+@media (min-width: 961px) {
+  .entete .logo { flex: 1; display: flex; justify-content: center; }
+}
+
+.accueil h1, .accueil .accroche, .accueil .mission, .accueil .lieu { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
