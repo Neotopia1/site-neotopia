@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merci pour votre don – Neotopia</title>
+  <meta name="description" content="Donateurs de la santé mobile : indiquez le nom ou le logo à afficher dans les cabinets de santé.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="images/favicon-neotopia.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <!-- Protection des photos : pas de clic droit ni de glisser-déposer sur les images -->
+  <style>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}</style>
+  <script>document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});</script>
+  <style>
+    .merci-grille { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+    .merci-grille .formulaire { margin-top: 0; box-shadow: var(--ombre); }
+    .formulaire fieldset { border: 0; margin: 0 0 1.2rem; padding: 0; }
+    .formulaire legend { font-weight: 700; color: var(--nuit); margin-bottom: .5rem; padding: 0; }
+    .formulaire .choix { display: flex; gap: .7rem; align-items: center; font-weight: 400; color: var(--texte); border: 2px solid #d5dae4; border-radius: 10px; padding: .6rem .8rem; margin-bottom: .5rem; cursor: pointer; }
+    .formulaire .choix:has(input:checked) { border-color: var(--canard); background: var(--eau-clair); }
+    .formulaire .choix input { flex: none; width: 1.25rem; height: 1.25rem; padding: 0; margin: 0; accent-color: var(--canard); }
+    .formulaire .bloc { margin-bottom: 1rem; }
+    .formulaire .note-logo { background: var(--peche); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.2rem; }
+    .formulaire .note-logo p { margin: 0; }
+    .formulaire [hidden] { display: none; }
+    @media (max-width: 860px) { .merci-grille { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html" aria-label="Neotopia, retour à l’accueil">
+        <img src="images/logo-neotopia.svg" alt="Neotopia, aux croisées des possibles !" width="240" height="150">
+      </a>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#association">L’association</a></li>
+          <li><a href="index.html#poles">Nos pôles</a></li>
+          <li><a href="animations.html">Animations</a></li>
+          <li><a href="index.html#formations">Formations</a></li>
+          <li><a href="index.html#equipe">Équipe</a></li>
+          <li><a href="index.html#soutenir">Nous soutenir</a></li>
+          <li class="menu-contact"><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="bandeau-page">
+      <div class="conteneur">
+        <h1>Merci pour votre don&nbsp;!</h1>
+        <p class="bandeau-texte">Grâce à vous, la santé mobile de Neotopia avance. Dites-nous si vous souhaitez voir votre nom ou votre logo sur le mur des donateurs.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="conteneur merci-grille">
+        <div>
+          <h2>Notre façon de vous remercier</h2>
+          <ul>
+            <li>Votre nom ou le logo de votre entreprise sur un mur, à l’intérieur des cabinets de santé</li>
+            <li>Une visite possible</li>
+            <li>Une invitation à l’inauguration</li>
+          </ul>
+          <p>Vous préférez rester discret&nbsp;? Choisissez «&nbsp;Rester anonyme&nbsp;»&nbsp;: rien ne sera affiché.</p>
+          <p>Carte bancaire, virement ou chèque&nbsp;: ce formulaire est le même pour tous les dons. Il prend une minute.</p>
+        </div>
+
+        <!-- FORMULAIRE DONATEURS : même adresse Form.taxi que le formulaire de contact, objet du mail différent -->
+        <form class="formulaire" id="formulaire-don" action="https://form.taxi/s/ec63ltz9" method="post" accept-charset="utf-8">
+          <input type="hidden" name="_subject" value="Donateur santé mobile : nom ou logo à afficher">
+          <input type="hidden" name="_lang" value="fr">
+          <!-- Piège à robots : ce champ invisible doit rester vide -->
+          <div hidden><label for="d-piege">Ne pas remplir</label><input id="d-piege" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="aide">Les champs marqués d’un * sont obligatoires.</p>
+
+          <fieldset>
+            <legend>Que souhaitez-vous afficher&nbsp;? *</legend>
+            <label class="choix"><input type="radio" name="Affichage" value="Un nom" required><span>Un nom</span></label>
+            <label class="choix"><input type="radio" name="Affichage" value="Un logo d'entreprise"><span>Le logo de mon entreprise</span></label>
+            <label class="choix"><input type="radio" name="Affichage" value="Rester anonyme"><span>Rester anonyme</span></label>
+          </fieldset>
+
+          <div class="bloc" data-pour="Un nom"><label for="d-affiche">Nom à afficher, écrit exactement comme vous le souhaitez *</label><input id="d-affiche" name="Nom_a_afficher" type="text" maxlength="120" required></div>
+          <div data-pour="Un logo d'entreprise">
+            <div class="bloc"><label for="d-entreprise">Nom de l’entreprise *</label><input id="d-entreprise" name="Entreprise" type="text" autocomplete="organization" maxlength="120" required></div>
+            <div class="note-logo"><p><strong>Envoyez votre logo à <a href="mailto:contact@neotopia.fr?subject=Logo%20donateur%20sant%C3%A9%20mobile">contact@neotopia.fr</a></strong>, si possible en SVG ou en PDF, sinon en PNG de grande taille. Pensez aussi à envoyer ce formulaire.</p></div>
+          </div>
+
+          <div class="champs-deux">
+            <div><label for="d-nom">Votre nom *</label><input id="d-nom" name="Nom" type="text" autocomplete="family-name" maxlength="100" required></div>
+            <div><label for="d-prenom">Votre prénom *</label><input id="d-prenom" name="Prenom" type="text" autocomplete="given-name" maxlength="100" required></div>
+            <div><label for="d-email">Votre e-mail *</label><input id="d-email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+            <div><label for="d-mode">Votre don a été fait par *</label>
+              <select id="d-mode" name="Mode_de_don" required>
+                <option value="">Choisir…</option>
+                <option>Carte bancaire (HelloAsso)</option>
+                <option>Virement</option>
+                <option>Chèque</option>
+              </select></div>
+          </div>
+
+          <label class="case-rgpd" for="d-invitation"><input id="d-invitation" name="Invitation" type="checkbox" value="Oui"><span>Je souhaite être invité(e) à l’inauguration et informé(e) des visites.</span></label>
+          <label class="case-rgpd" for="d-accord" data-pour="Un nom|Un logo d'entreprise"><input id="d-accord" name="Accord_affichage" type="checkbox" value="Oui" required><span>J’accepte que ce nom ou ce logo soit affiché à l’intérieur des cabinets de santé. Je peux changer d’avis à tout moment en écrivant à contact@neotopia.fr. *</span></label>
+          <label class="case-rgpd" for="d-rgpd"><input id="d-rgpd" name="RGPD" type="checkbox" value="Politique de confidentialité lue" required><span>J’ai lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité<span class="sr-only"> (nouvelle fenêtre)</span></a>. *</span></label>
+          <button class="bouton bouton-canard" type="submit">Envoyer ma réponse</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <img src="images/logo-neotopia.svg" alt="Neotopia, aux croisées des possibles !" width="176" height="110" loading="lazy">
+      <p>Association Neotopia · 15 Allée des Lilas, 24150 Mauzac-et-Grand-Castang · contact@neotopia.fr · neotopia.fr</p>
+      <nav aria-label="Informations légales">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bouton = document.querySelector('.bouton-menu');
+      var menu = document.getElementById('menu');
+      if (!bouton || !menu) return;
+      bouton.addEventListener('click', function () {
+        var ouvert = menu.classList.toggle('ouvert');
+        bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') { menu.classList.remove('ouvert'); bouton.setAttribute('aria-expanded', 'false'); }
+      });
+    })();
+    document.querySelectorAll('a.bientot').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); });
+    });
+  </script>
+  <script>
+    /* Affiche seulement les champs utiles au choix ; les champs masqués ne sont ni exigés ni envoyés */
+    (function () {
+      var f = document.getElementById('formulaire-don');
+      function ajuster() {
+        var c = f.querySelector('input[name="Affichage"]:checked'), v = c ? c.value : '';
+        f.querySelectorAll('[data-pour]').forEach(function (b) {
+          var oui = b.getAttribute('data-pour').split('|').indexOf(v) >= 0;
+          b.hidden = !oui;
+          b.querySelectorAll('input').forEach(function (i) { i.disabled = !oui; });
+        });
+      }
+      f.addEventListener('change', ajuster);
+      window.addEventListener('pageshow', ajuster);
+      ajuster();
+    })();
+  </script>
+</body>
+</html>
