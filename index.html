@@ -19,7 +19,7 @@
   <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <!-- Protection des photos : pas de clic droit ni de glisser-déposer sur les images -->
   <style>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}</style>
   <script>document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});</script>
@@ -214,7 +214,7 @@
         <div class="anim-actions">
           <a class="bouton bouton-canard" href="animations.html">Voir le détail des animations et les tarifs →</a>
           <a class="bouton bouton-contour-canard" href="documents/catalogue-animations-eedd-neotopia.pdf" download>Télécharger le catalogue EEDD (PDF)</a>
-          <a class="lien-simple" href="mailto:contact@neotopia.fr?subject=Demande%20d%27animation">Demander un devis</a>
+          <a class="lien-simple" href="#contact" data-motif="devis">Demander un devis</a>
         </div>
       </div>
     </section>
@@ -234,7 +234,7 @@
           <h3>Animées par Haïdi Kacem</h3>
           <p>Éducatrice spécialisée depuis 25 ans dans le domaine du handicap et de la protection de l’enfance.</p>
           <p>Le calendrier des sessions est en préparation. Écrivez-nous pour être informé de leur ouverture.</p>
-          <a class="bouton bouton-canard" href="mailto:contact@neotopia.fr?subject=Formations%20lieux%20de%20vie%20et%20d%27accueil">Être informé</a>
+          <a class="bouton bouton-canard" href="#contact" data-motif="formation">Être informé</a>
         </div>
       </div>
     </section>
@@ -297,17 +297,17 @@
           <div class="soutien">
             <h3>Adhérer</h3>
             <p>Devenez membre de l’association et participez à la vie du projet. Nous vous enverrons le bulletin d’adhésion à la suite d’une prise de contact avec l’un de nos membres.</p>
-            <a class="bouton" href="mailto:contact@neotopia.fr?subject=Adh%C3%A9sion%20%C3%A0%20Neotopia">Je veux adhérer</a>
+            <a class="bouton" href="#contact" data-motif="adhesion">Je veux adhérer</a>
           </div>
           <div class="soutien">
             <h3>Faire un don</h3>
             <p>Vous souhaitez soutenir financièrement nos projets&nbsp;? Contactez-nous, nous vous indiquerons comment faire.</p>
-            <a class="bouton" href="mailto:contact@neotopia.fr?subject=Faire%20un%20don%20%C3%A0%20Neotopia">Je veux donner</a>
+            <a class="bouton" href="#contact" data-motif="don">Je veux donner</a>
           </div>
           <div class="soutien">
             <h3>Devenir bénévole</h3>
             <p>Jardinage, animation, communication, bricolage… Proposez-nous un peu de votre temps et de vos savoir-faire.</p>
-            <a class="bouton" href="mailto:contact@neotopia.fr?subject=B%C3%A9n%C3%A9volat%20%C3%A0%20Neotopia">Je veux aider</a>
+            <a class="bouton" href="#contact" data-motif="benevolat">Je veux aider</a>
           </div>
         </div>
       </div>
@@ -320,12 +320,41 @@
           <span class="surtitre">Contact</span>
           <h2>Une question, un projet d’animation, une envie de nous rejoindre&nbsp;?</h2>
           <p>Écrivez-nous&nbsp;: nous vous répondons dans les meilleurs délais.</p>
-          <a class="bouton bouton-soleil" href="mailto:contact@neotopia.fr">Nous écrire</a>
+          <!-- FORMULAIRE : les messages passent par Form.taxi, qui les transmet par e-mail -->
+          <form class="formulaire" id="formulaire-contact" action="https://form.taxi/s/ec63ltz9" method="post" accept-charset="utf-8">
+            <input type="hidden" name="_subject" value="Nouveau message depuis le site Neotopia">
+            <input type="hidden" name="_lang" value="fr">
+            <!-- Piège à robots : ce champ invisible doit rester vide -->
+            <div hidden><label for="f-piege">Ne pas remplir</label><input id="f-piege" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+            <p class="aide">Les champs marqués d’un * sont obligatoires.</p>
+            <div class="champs-deux">
+              <div><label for="f-nom">Votre nom *</label><input id="f-nom" name="Nom" type="text" autocomplete="family-name" maxlength="100" required></div>
+              <div><label for="f-prenom">Votre prénom *</label><input id="f-prenom" name="Prenom" type="text" autocomplete="given-name" maxlength="100" required></div>
+              <div><label for="f-email">Votre e-mail *</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+              <div><label for="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="Telephone" type="tel" autocomplete="tel" maxlength="25"></div>
+              <div class="champ-large"><label for="f-motif">Votre demande concerne *</label>
+                <select id="f-motif" name="Motif" required>
+                  <option value="">Choisir…</option>
+                  <option data-code="devis">Une animation ou un devis</option>
+                  <option data-code="formation">Les formations</option>
+                  <option data-code="sante">La santé</option>
+                  <option data-code="adhesion">Une adhésion</option>
+                  <option data-code="don">Un don</option>
+                  <option data-code="benevolat">Le bénévolat</option>
+                  <option data-code="autre">Une autre question</option>
+                </select></div>
+            </div>
+            <label for="f-message">Votre message *</label>
+            <textarea id="f-message" name="Message" rows="6" maxlength="4000" aria-describedby="f-sante" required></textarea>
+            <p class="aide" id="f-sante">Merci de ne pas indiquer d’informations de santé dans ce message.</p>
+            <label class="case-rgpd" for="f-rgpd"><input id="f-rgpd" name="RGPD" type="checkbox" value="Politique de confidentialité lue" required><span>J’ai lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité<span class="sr-only"> (nouvelle fenêtre)</span></a> et je sais que mes données servent uniquement à répondre à ma demande. *</span></label>
+            <button class="bouton bouton-canard" type="submit">Envoyer le message</button>
+          </form>
         </div>
         <ul class="coordonnees">
           <li>
             <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.6 7 12 11.2 18.4 7H5.6Z"/></svg></span>
-            <div><strong>Courriel</strong><a href="mailto:contact@neotopia.fr">contact@neotopia.fr</a></div>
+            <div><strong>Courriel</strong>contact@neotopia.fr</div>
           </li>
           <li>
             <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg></span>
@@ -374,6 +403,23 @@
       function defiler(sens) { liste.scrollBy({ left: sens * liste.clientWidth * 0.8, behavior: 'smooth' }); }
       document.querySelector('.carrousel .precedent').addEventListener('click', function () { defiler(-1); });
       document.querySelector('.carrousel .suivant').addEventListener('click', function () { defiler(1); });
+    })();
+    /* Formulaire de contact : motif prérempli selon le bouton cliqué */
+    (function () {
+      var f = document.getElementById('formulaire-contact');
+      if (!f) return;
+      var motif = document.getElementById('f-motif'), message = document.getElementById('f-message');
+      function choisir(code) {
+        for (var n = 0; n < motif.options.length; n++) {
+          if (code && motif.options[n].getAttribute('data-code') === code) motif.selectedIndex = n;
+        }
+      }
+      document.querySelectorAll('a[data-motif]').forEach(function (a) {
+        a.addEventListener('click', function () { choisir(a.getAttribute('data-motif')); });
+      });
+      var q = new URLSearchParams(location.search), animation = (q.get('animation') || '').slice(0, 120);
+      choisir(q.get('motif'));
+      if (animation && !message.value) message.value = 'Bonjour,\n\nJe souhaite un devis pour l’animation «\u00a0' + animation + '\u00a0».\n\n';
     })();
   </script>
 </body>

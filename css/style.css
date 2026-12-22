@@ -237,6 +237,23 @@ p { margin: 0 0 1em; }
 .coordonnees strong { display: block; color: var(--eau); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
 @media (max-width: 860px) { .contact-grille { grid-template-columns: 1fr; } }
 
+/* ---------- Formulaire de contact ---------- */
+.formulaire { background: #fff; color: var(--texte); border-radius: var(--rayon); padding: clamp(1.2rem, 3vw, 2rem); margin-top: 1.4rem; }
+.formulaire label { display: block; font-weight: 600; font-size: .95rem; color: var(--nuit); margin-bottom: .3rem; }
+.formulaire input, .formulaire select, .formulaire textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--texte); background: #fff; border: 2px solid #7b859b; border-radius: 10px; padding: .65rem .8rem; }
+.formulaire input, .formulaire select { height: 3.1rem; }
+.formulaire textarea { resize: vertical; min-height: 9rem; display: block; }
+.formulaire input:focus, .formulaire select:focus, .formulaire textarea:focus { border-color: var(--canard); outline: 3px solid var(--soleil); outline-offset: 1px; }
+.champs-deux { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.formulaire .aide { font-size: .88rem; color: var(--gris); margin: .5rem 0 1rem; }
+.champ-large { grid-column: 1 / -1; }
+.formulaire .case-rgpd { display: flex; gap: .7rem; align-items: flex-start; font-weight: 400; font-size: .92rem; color: var(--texte); margin-bottom: 1.2rem; cursor: pointer; }
+.formulaire .case-rgpd input { flex: none; width: 1.35rem; height: 1.35rem; margin: .1rem 0 0; padding: 0; accent-color: var(--canard); }
+.formulaire a { color: var(--canard); }
+.formulaire a:hover { color: var(--nuit); }
+.formulaire button { font-family: inherit; cursor: pointer; }
+@media (max-width: 600px) { .champs-deux { grid-template-columns: 1fr; } }
+
 /* ---------- Pied de page ---------- */
 .pied { background: #fff; border-top: 3px solid var(--canard); padding: 2.4rem 0; font-size: .9rem; color: var(--gris); }
 .pied .conteneur { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
