@@ -344,7 +344,7 @@ p { margin: 0 0 1em; }
 .rond-collecte:hover { color: var(--canard); }
 
 /* ---------- Accueil : photo de fond selon la saison, voile noir neutre ----------
-   Hiver (déc.-fév.) : sapin · Printemps (mars-mai) : véronique (photo retournée pour que les fleurs soient à droite du texte) · Été (juin-août) : tilleul · Automne (sept.-nov.) : hêtre pourpre.
+   Hiver (dès le 21/12) : sapin · Printemps (dès le 20/03) : véronique (photo retournée pour que les fleurs soient à droite du texte) · Été (dès le 21/06) : tilleul · Automne (dès le 22/09) : hêtre pourpre.
    La saison est posée par un petit script dans <head> (attribut data-saison). Sans JavaScript : sapin. */
 .accueil {
   --voile: linear-gradient(110deg, rgba(0,0,0,.66) 0%, rgba(0,0,0,.42) 50%, rgba(0,0,0,.12) 100%);
@@ -369,3 +369,25 @@ html[data-saison="automne"] .accueil { background-image: var(--voile), url("../i
 }
 
 .accueil h1, .accueil .accroche, .accueil .mission, .accueil .lieu { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+
+/* ---------- Clé de voûte dans la carte « Espace intergénérationnel » ---------- */
+.pole .cle-de-voute { margin-top: 1.2rem; padding: 1.2rem 1.3rem; border-radius: 12px; flex-direction: row; align-items: center; }
+.pole .cle-de-voute p { font-size: 1rem; }
+
+/* ---------- Partenaires : nature de la structure ---------- */
+.partenaires strong { color: var(--nuit); }
+.partenaires .entite { display: block; margin-bottom: .15rem; }
+
+/* ---------- Livret de présentation (section Équipe) ---------- */
+.livret { margin-top: 2.2rem; background: var(--eau-clair); border-radius: var(--rayon); padding: 1.6rem 1.8rem; display: flex; align-items: center; gap: 1.8rem; }
+.livret > a { flex: none; width: 240px; }
+.livret img { width: 100%; height: auto; border-radius: 10px; box-shadow: var(--ombre); }
+.livret h3 { margin-bottom: .4rem; }
+.livret-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+@media (max-width: 700px) { .livret { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- Bandeau « Projet à soutenir » : toute la surface est cliquable ---------- */
+.flash-info { position: relative; cursor: pointer; transition: background .2s; }
+.flash-lien::after { content: ""; position: absolute; inset: 0; }
+.flash-info:hover { background: #8a3850; }
+.flash-info:hover .flash-lien { background: var(--nuit); color: #fff; }
