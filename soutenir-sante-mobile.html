@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faites rouler la santé mobile – Neotopia</title>
+  <meta name="description" content="Soutenez la santé mobile de Neotopia en Dordogne : le projet, comment donner par virement ou par chèque, et votre reçu fiscal.">
+  <link rel="canonical" href="https://www.neotopia.fr/soutenir-sante-mobile.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Faites rouler la santé mobile de Neotopia">
+  <meta property="og:description" content="La santé au plus près des villages de Dordogne. Il nous manque 30 000 € pour équiper notre unité de santé mobile.">
+  <meta property="og:url" content="https://www.neotopia.fr/soutenir-sante-mobile.html">
+  <meta property="og:image" content="https://www.neotopia.fr/images/sante-mobile.jpg">
+  <link rel="icon" href="images/favicon-neotopia.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <!-- Protection des photos : pas de clic droit ni de glisser-déposer sur les images -->
+  <style>img{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}</style>
+  <script>document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()});document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()});</script>
+  <style>
+    .deux { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+    .deux.haut { align-items: start; }
+    .deux > *, .reperes > * { min-width: 0; }
+    .visuel { margin: 0; } .visuel img { width: 100%; height: auto; border-radius: var(--rayon); box-shadow: var(--ombre); }
+    .visuel figcaption { font-size: .88rem; color: var(--gris); margin-top: .6rem; }
+    .reperes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+    .reperes li { background: var(--canard); color: #fff; border-radius: var(--rayon); padding: 1.4rem 1.5rem; }
+    .reperes strong { display: block; color: var(--eau); font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin-bottom: .3rem; }
+    .don-carte { background: #fff; border-radius: var(--rayon); box-shadow: var(--ombre); padding: clamp(1.3rem, 3vw, 2rem); }
+    .don-carte.principal { border-top: 6px solid var(--canard); }
+    .urgence { background: var(--soleil); color: var(--nuit); border-radius: 12px; padding: 1rem 1.2rem; margin: 1.6rem 0; }
+    .urgence p { margin: 0; }
+    .coord { margin: 0 0 1.2rem; }
+    .coord dt { font-size: .85rem; font-weight: 700; color: var(--canard); margin-top: .8rem; }
+    .coord dd { margin: 0; font-weight: 700; color: var(--nuit); }
+    .iban { font-size: clamp(1rem, 4.3vw, 1.2rem); font-variant-numeric: tabular-nums; }
+    .copier { font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; background: #fff; color: var(--canard); border: 2px solid var(--canard); border-radius: 999px; padding: .6rem 1.2rem; }
+    .copier:hover { background: var(--eau-clair); }
+    .etapes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
+    .etapes li { display: flex; gap: .9rem; } .etapes p { margin: 0; }
+    .formulaire { margin-top: 0; box-shadow: var(--ombre); }
+    .formulaire [hidden] { display: none; }
+    .reduction { background: var(--canard); color: #fff; border-radius: var(--rayon); padding: clamp(1.4rem, 3vw, 2.2rem); margin: 1.8rem 0; }
+    .reduction h3 { color: #fff; font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin-bottom: 1.2rem; }
+    .reduction p { margin: 0 0 .3rem; }
+    .reduction .taux { color: var(--soleil); font-size: clamp(3rem, 7vw, 4.5rem); font-weight: 800; line-height: 1.1; }
+    .tranches { list-style: none; margin: 0; padding: 0; }
+    .tranches li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .65rem 0; border-top: 1px solid #d5dae4; }
+    .tranches li:first-child { border-top: 0; }
+    .tranches strong { color: var(--nuit); font-size: 1.15rem; } .tranches span { text-align: right; }
+    .apres-tranches { margin: 1.2rem 0 0; }
+    .note { font-size: .88rem; color: var(--gris); }
+    .porteurs { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; text-align: center; }
+    .porteurs img { width: 130px; height: 130px; border-radius: 50%; border: 4px solid var(--eau); object-fit: cover; margin: 0 auto .8rem; }
+    .porteurs strong { display: block; color: var(--nuit); }
+    @media (max-width: 860px) { .deux, .reperes { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .porteurs { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="logo" href="index.html" aria-label="Neotopia, retour à l’accueil">
+        <img src="images/logo-neotopia.svg" alt="Neotopia, aux croisées des possibles !" width="240" height="150">
+      </a>
+      <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav class="menu" id="menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#association">L’association</a></li>
+          <li><a href="index.html#poles">Nos pôles</a></li>
+          <li><a href="animations.html">Animations</a></li>
+          <li><a href="index.html#formations">Formations</a></li>
+          <li><a href="index.html#equipe">Équipe</a></li>
+          <li><a href="index.html#soutenir">Nous soutenir</a></li>
+          <li class="menu-contact"><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="bandeau-page">
+      <div class="conteneur">
+        <h1>Faites rouler la santé mobile de Neotopia</h1>
+        <p class="bandeau-texte">La santé au plus près des villages de Dordogne. Il nous manque 30&nbsp;000&nbsp;€ pour équiper notre unité de santé mobile.</p>
+        <div class="actions">
+          <a class="bouton bouton-soleil" href="#donner">Je donne</a>
+          <a class="bouton bouton-contour" href="#projet">Découvrir le projet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Le projet ===== -->
+    <section class="section" id="projet">
+      <div class="conteneur">
+        <div class="deux">
+          <div>
+            <h2>Se soigner ne devrait pas dépendre de son code postal</h2>
+            <p>En Dordogne, on compte 133 médecins généralistes pour 100&nbsp;000 habitants, contre 165 en Nouvelle-Aquitaine (Insee, 2025). Dans nos villages, se soigner, c’est souvent des mois d’attente et une heure de route.</p>
+            <p><strong>Notre réponse&nbsp;: la santé mobile.</strong> Une unité de soins qui ira de village en village, à 30&nbsp;km autour de Mauzac-et-Grand-Castang, dès juin 2027&nbsp;:</p>
+            <ul>
+              <li>téléconsultation accompagnée, accessible en fauteuil&nbsp;;</li>
+              <li>consultations d’ostéopathie&nbsp;;</li>
+              <li>ateliers de sensibilisation en santé «&nbsp;Les temps des…&nbsp;» (parents, aidants…).</li>
+            </ul>
+            <p>Elle ne remplace pas les soignants&nbsp;: elle travaille avec eux, avec les communes et les associations locales, pour que personne ne renonce à se soigner faute de médecin ou de voiture.</p>
+          </div>
+          <figure class="visuel">
+            <img src="images/sante-mobile.jpg" alt="Deux vues de l’unité de santé mobile sur une place de village : un espace de soins avec table d’ostéopathie, et une téléconsultation accompagnée, accessible en fauteuil roulant par une rampe" width="1018" height="756">
+            <figcaption>Illustration de la future unité de santé mobile</figcaption>
+          </figure>
+        </div>
+        <ul class="reperes">
+          <li><strong>9&nbsp;000&nbsp;€</strong>déjà apportés par notre partenaire TRICO</li>
+          <li><strong>30&nbsp;000&nbsp;€</strong>à réunir avant le 1er mars 2027 pour acheter et aménager l’unité</li>
+          <li><strong>20&nbsp;000&nbsp;€</strong>que la Région Nouvelle-Aquitaine, via les fonds européens, pourra ensuite apporter pour un poste de coordination</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Donner ===== -->
+    <section class="section fond-doux" id="donner">
+      <div class="conteneur">
+        <h2>Comment donner&nbsp;?</h2>
+        <p class="chapo">Vos dons sont reçus par le SDH (Solidarité pour un Développement Humain), un fonds de dotation qui soutient les projets solidaires des territoires ruraux. Il vous envoie le reçu fiscal et reverse votre don à Neotopia.</p>
+        <div class="reduction">
+          <h3>Une grande partie de votre don est déduite de votre impôt</h3>
+          <div class="deux haut">
+            <div><p class="taux">66&nbsp;%</p><p><strong>Vous êtes un particulier</strong></p><p>Vous donnez 100&nbsp;€, votre impôt baisse de 66&nbsp;€&nbsp;: votre don vous coûte 34&nbsp;€.</p></div>
+            <div><p class="taux">60&nbsp;%</p><p><strong>Vous êtes une entreprise</strong></p><p>Vous donnez 100&nbsp;€, votre impôt baisse de 60&nbsp;€&nbsp;: votre don vous coûte 40&nbsp;€.</p></div>
+          </div>
+        </div>
+        <div class="deux haut">
+          <div class="don-carte">
+            <h3>Particulier</h3>
+            <ul class="tranches">
+              <li><strong>20&nbsp;€</strong><span>vous coûte 6,80&nbsp;€</span></li>
+              <li><strong>50&nbsp;€</strong><span>vous coûte 17&nbsp;€</span></li>
+              <li><strong>100&nbsp;€</strong><span>vous coûte 34&nbsp;€</span></li>
+              <li><strong>250&nbsp;€</strong><span>vous coûte 85&nbsp;€</span></li>
+              <li><strong>Montant libre</strong><span>vous coûte 34&nbsp;% du don</span></li>
+            </ul>
+          </div>
+          <div class="don-carte">
+            <h3>Entreprise</h3>
+            <ul class="tranches">
+              <li><strong>100&nbsp;€</strong><span>vous coûte 40&nbsp;€</span></li>
+              <li><strong>500&nbsp;€</strong><span>vous coûte 200&nbsp;€</span></li>
+              <li><strong>1&nbsp;000&nbsp;€</strong><span>vous coûte 400&nbsp;€</span></li>
+              <li><strong>3&nbsp;000&nbsp;€</strong><span>vous coûte 1&nbsp;200&nbsp;€</span></li>
+              <li><strong>Montant libre</strong><span>vous coûte 40&nbsp;% du don</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note apres-tranches">Réduction valable si vous payez l’impôt sur le revenu ou sur les sociétés, dans les limites prévues par la loi (articles <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051200406/2026-05-22" target="_blank" rel="noopener">200<span class="sr-only"> (nouvelle fenêtre)</span></a> et <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051217200" target="_blank" rel="noopener">238 bis<span class="sr-only"> (nouvelle fenêtre)</span></a> du Code général des impôts).</p>
+        <!-- Ce message disparaît tout seul le 31 décembre 2026 -->
+        <div class="urgence" id="urgence-2026"><p><strong>Pour un reçu fiscal 2026,</strong> votre virement doit arriver sur le compte du SDH le 30&nbsp;décembre au plus tard. Le plus sûr&nbsp;: un virement instantané.</p></div>
+        <div class="deux haut">
+          <div class="don-carte principal">
+            <h3>Par virement</h3>
+            <dl class="coord">
+              <dt>Bénéficiaire</dt><dd>Solidarité pour un Développement Humain</dd>
+              <dt>IBAN</dt><dd class="iban" id="iban">FR76 1027 8022 4800 0210 6310 190</dd>
+              <dt>BIC</dt><dd>CMCIFR2A</dd>
+              <dt>Libellé à indiquer</dt><dd>Don Neotopia</dd>
+            </dl>
+            <button class="copier" type="button" id="copier">Copier l’IBAN</button> <span role="status" id="copie-ok"></span>
+          </div>
+          <div class="don-carte">
+            <h3>Par chèque</h3>
+            <dl class="coord">
+              <dt>À l’ordre de</dt><dd>S.D.H.</dd>
+              <dt>Au dos du chèque</dt><dd>Don Neotopia</dd>
+              <dt>À envoyer à</dt><dd>S.D.H.<br>72 Place de l’Hôtel de Ville<br>47370 Tournon-d’Agenais</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Reçu fiscal ===== -->
+    <section class="section" id="recu">
+      <div class="conteneur deux haut">
+        <div>
+          <h2>Recevez votre reçu fiscal</h2>
+          <p>Une fois votre don envoyé, remplissez ce formulaire. Sans ces informations, le SDH ne peut pas établir votre reçu.</p>
+        </div>
+        <!-- FORMULAIRE REÇU FISCAL : même adresse Form.taxi que les autres formulaires, objet du mail différent -->
+        <form class="formulaire" id="formulaire-recu" action="https://form.taxi/s/ec63ltz9" method="post" accept-charset="utf-8">
+          <input type="hidden" name="_subject" value="Don santé mobile : informations pour le reçu fiscal">
+          <input type="hidden" name="_lang" value="fr">
+          <!-- Piège à robots : ce champ invisible doit rester vide -->
+          <div hidden><label for="r-piege">Ne pas remplir</label><input id="r-piege" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="aide">Tous les champs sont obligatoires.</p>
+          <div class="champs-deux">
+            <div class="champ-large"><label for="r-type">Vous donnez en tant que</label>
+              <select id="r-type" name="Donateur" required><option>Particulier</option><option>Entreprise</option></select></div>
+            <div data-entreprise hidden><label for="r-ent">Nom de l’entreprise</label><input id="r-ent" name="Entreprise" type="text" autocomplete="organization" maxlength="120" required disabled></div>
+            <div data-entreprise hidden><label for="r-siren">Numéro SIREN</label><input id="r-siren" name="SIREN" type="text" inputmode="numeric" pattern="[0-9 ]{9,11}" title="9 chiffres" maxlength="11" required disabled></div>
+            <div><label for="r-nom">Votre nom</label><input id="r-nom" name="Nom" type="text" autocomplete="family-name" maxlength="100" required></div>
+            <div><label for="r-prenom">Votre prénom</label><input id="r-prenom" name="Prenom" type="text" autocomplete="given-name" maxlength="100" required></div>
+            <div class="champ-large"><label for="r-adresse">Adresse</label><input id="r-adresse" name="Adresse" type="text" autocomplete="street-address" maxlength="200" required></div>
+            <div><label for="r-cp">Code postal</label><input id="r-cp" name="Code_postal" type="text" autocomplete="postal-code" maxlength="10" required></div>
+            <div><label for="r-ville">Ville</label><input id="r-ville" name="Ville" type="text" autocomplete="address-level2" maxlength="100" required></div>
+            <div class="champ-large"><label for="r-email">E-mail</label><input id="r-email" name="email" type="email" autocomplete="email" maxlength="150" required></div>
+            <div><label for="r-montant">Montant du don (€)</label><input id="r-montant" name="Montant" type="number" min="1" step="0.01" required></div>
+            <div><label for="r-date">Date de l’envoi</label><input id="r-date" name="Date_du_don" type="date" required></div>
+            <div class="champ-large"><label for="r-mode">Votre don a été fait par</label>
+              <select id="r-mode" name="Mode_de_don" required><option>Virement</option><option>Chèque</option></select></div>
+          </div>
+          <label class="case-rgpd" for="r-rgpd"><input id="r-rgpd" name="RGPD" type="checkbox" value="Politique de confidentialité lue" required><span>J’ai lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité<span class="sr-only"> (nouvelle fenêtre)</span></a> et je sais que ces informations seront transmises au SDH pour établir mon reçu fiscal.</span></label>
+          <button class="bouton bouton-canard" type="submit">Envoyer mes informations</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Merci et porteurs ===== -->
+    <section class="section fond-doux">
+      <div class="conteneur deux haut">
+        <div>
+          <h2>Notre merci</h2>
+          <ul>
+            <li>Votre nom ou le logo de votre entreprise sur un mur, à l’intérieur des cabinets de santé</li>
+            <li>Une visite possible</li>
+            <li>Une invitation à l’inauguration</li>
+          </ul>
+          <a class="bouton bouton-canard" href="merci-don.html">Indiquer mon nom ou mon logo</a>
+        </div>
+        <div>
+          <h2>Porté par</h2>
+          <p>Trois membres du conseil d’administration de Neotopia. Une question&nbsp;? Écrivez-nous à <a href="mailto:contact@neotopia.fr?subject=Don%20sant%C3%A9%20mobile">contact@neotopia.fr</a>.</p>
+          <ul class="porteurs">
+            <li><img src="images/equipe/elise.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Elise Josifoff</strong>Ostéopathe</li>
+            <li><img src="images/equipe/camille.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Camille Le Fur</strong>Pharmacienne</li>
+            <li><img src="images/equipe/julien.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Julien Crochart</strong>Président de TRICO</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <img src="images/logo-neotopia.svg" alt="Neotopia, aux croisées des possibles !" width="176" height="110" loading="lazy">
+      <p>Association Neotopia · 15 Allée des Lilas, 24150 Mauzac-et-Grand-Castang · contact@neotopia.fr · neotopia.fr</p>
+      <nav aria-label="Informations légales">
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="confidentialite.html">Confidentialité</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var bouton = document.querySelector('.bouton-menu');
+      var menu = document.getElementById('menu');
+      if (!bouton || !menu) return;
+      bouton.addEventListener('click', function () {
+        var ouvert = menu.classList.toggle('ouvert');
+        bouton.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+      });
+      menu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') { menu.classList.remove('ouvert'); bouton.setAttribute('aria-expanded', 'false'); }
+      });
+    })();
+    document.querySelectorAll('a.bientot').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); });
+    });
+  </script>
+  <script>
+    (function () {
+      /* Le message « reçu fiscal 2026 » disparaît le 31 décembre 2026 (heure de Paris) */
+      if (Date.now() >= Date.parse('2026-12-31T00:00:00+01:00')) document.getElementById('urgence-2026').hidden = true;
+      /* Champs réservés aux entreprises */
+      var type = document.getElementById('r-type');
+      function ajuster() {
+        document.querySelectorAll('[data-entreprise]').forEach(function (b) {
+          b.hidden = type.value !== 'Entreprise';
+          b.querySelector('input').disabled = b.hidden;
+        });
+      }
+      type.addEventListener('change', ajuster);
+      window.addEventListener('pageshow', ajuster);
+      /* Copier l'IBAN */
+      document.getElementById('copier').addEventListener('click', function () {
+        var ok = document.getElementById('copie-ok');
+        function echec() { ok.textContent = 'Sélectionnez l’IBAN pour le copier.'; }
+        if (!navigator.clipboard) return echec();
+        navigator.clipboard.writeText(document.getElementById('iban').textContent.replace(/ /g, '')).then(function () { ok.textContent = 'IBAN copié'; }, echec);
+      });
+    })();
+  </script>
+</body>
+</html>
