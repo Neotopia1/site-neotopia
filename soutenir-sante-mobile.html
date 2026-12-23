@@ -42,7 +42,19 @@
     .etapes { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
     .etapes li { display: flex; gap: .9rem; } .etapes p { margin: 0; }
     .formulaire { margin-top: 0; box-shadow: var(--ombre); }
-    .formulaire [hidden] { display: none; }
+    .formulaire [hidden] { display: none !important; }
+    .formulaire h3 { margin: 1.6rem 0 .8rem; } .formulaire .aide + h3 { margin-top: 0; }
+    .formulaire fieldset { border: 0; margin: 0 0 1rem; padding: 0; }
+    .formulaire legend { font-weight: 600; font-size: .95rem; color: var(--nuit); margin-bottom: .5rem; padding: 0; }
+    .formulaire .choix { display: flex; gap: .7rem; align-items: center; font-weight: 400; color: var(--texte); border: 2px solid #d5dae4; border-radius: 10px; padding: .6rem .8rem; margin-bottom: .5rem; cursor: pointer; }
+    .formulaire .choix:has(input:checked) { border-color: var(--canard); background: var(--eau-clair); }
+    .formulaire .choix input { flex: none; width: 1.25rem; height: 1.25rem; padding: 0; margin: 0; accent-color: var(--canard); }
+    .formulaire .bloc { margin-bottom: 1rem; }
+    .formulaire .note-logo { background: var(--peche); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.2rem; }
+    .formulaire .note-logo p { margin: 0; }
+    .formulaire .erreur { color: #A34661; font-weight: 600; margin: 1rem 0 0; }
+    #recu-merci a.bouton { color: #fff; } #recu-merci:focus { outline: none; }
+    #recu-merci[hidden] { display: none; }
     .reduction { background: var(--canard); color: #fff; border-radius: var(--rayon); padding: clamp(1.4rem, 3vw, 2.2rem); margin: 1.8rem 0; }
     .reduction h3 { color: #fff; font-size: clamp(1.25rem, 2.4vw, 1.6rem); margin-bottom: 1.2rem; }
     .reduction p { margin: 0 0 .3rem; }
@@ -187,16 +199,24 @@
     <section class="section" id="recu">
       <div class="conteneur deux haut">
         <div>
-          <h2>Recevez votre reçu fiscal</h2>
-          <p>Une fois votre don envoyé, remplissez ce formulaire. Sans ces informations, le SDH ne peut pas établir votre reçu.</p>
+          <h2>Votre reçu fiscal et notre merci</h2>
+          <p>Une fois votre don envoyé, remplissez ce formulaire&nbsp;: il sert à la fois pour votre reçu et pour nos remerciements. Sans ces informations, le SDH ne peut pas établir votre reçu.</p>
+          <h3>Pour vous remercier</h3>
+          <ul>
+            <li>Votre nom ou le logo de votre entreprise sur un mur, à l’intérieur des cabinets de santé</li>
+            <li>Une visite possible</li>
+            <li>Une invitation à l’inauguration</li>
+          </ul>
+          <p>Vous préférez rester discret&nbsp;? Choisissez «&nbsp;Rester anonyme&nbsp;»&nbsp;: rien ne sera affiché.</p>
         </div>
-        <!-- FORMULAIRE REÇU FISCAL : même adresse Form.taxi que les autres formulaires, objet du mail différent -->
+        <!-- FORMULAIRE UNIQUE (reçu fiscal + nom ou logo) : même adresse Form.taxi que les autres formulaires, objet du mail différent -->
         <form class="formulaire" id="formulaire-recu" action="https://form.taxi/s/ec63ltz9" method="post" accept-charset="utf-8">
-          <input type="hidden" name="_subject" value="Don santé mobile : informations pour le reçu fiscal">
+          <input type="hidden" name="_subject" value="Don santé mobile : reçu fiscal et remerciement">
           <input type="hidden" name="_lang" value="fr">
           <!-- Piège à robots : ce champ invisible doit rester vide -->
           <div hidden><label for="r-piege">Ne pas remplir</label><input id="r-piege" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
-          <p class="aide">Tous les champs sont obligatoires.</p>
+          <p class="aide">Tout est obligatoire, sauf l’invitation à l’inauguration.</p>
+          <h3>1. Votre reçu fiscal</h3>
           <div class="champs-deux">
             <div class="champ-large"><label for="r-type">Vous donnez en tant que</label>
               <select id="r-type" name="Donateur" required><option>Particulier</option><option>Entreprise</option></select></div>
@@ -213,33 +233,44 @@
             <div class="champ-large"><label for="r-mode">Votre don a été fait par</label>
               <select id="r-mode" name="Mode_de_don" required><option>Virement</option><option>Chèque</option></select></div>
           </div>
-          <label class="case-rgpd" for="r-rgpd"><input id="r-rgpd" name="RGPD" type="checkbox" value="Politique de confidentialité lue" required><span>J’ai lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité<span class="sr-only"> (nouvelle fenêtre)</span></a> et je sais que ces informations seront transmises au SDH pour établir mon reçu fiscal.</span></label>
-          <button class="bouton bouton-canard" type="submit">Envoyer mes informations</button>
+          <h3>2. Notre merci</h3>
+          <fieldset>
+            <legend>Que souhaitez-vous afficher dans les cabinets&nbsp;?</legend>
+            <label class="choix"><input type="radio" name="Affichage" value="Un nom" required><span>Un nom</span></label>
+            <label class="choix" data-entreprise hidden><input type="radio" name="Affichage" value="Un logo d'entreprise" disabled><span>Le logo de mon entreprise</span></label>
+            <label class="choix"><input type="radio" name="Affichage" value="Rester anonyme"><span>Rester anonyme</span></label>
+          </fieldset>
+          <div class="bloc" data-pour="Un nom" hidden><label for="r-affiche">Nom à afficher, écrit exactement comme vous le souhaitez</label><input id="r-affiche" name="Nom_a_afficher" type="text" maxlength="120" required disabled></div>
+          <div class="note-logo" data-pour="Un nom" hidden><p>Après l’envoi, votre messagerie s’ouvrira avec un mail déjà prêt&nbsp;: il vous suffira de l’envoyer.</p></div>
+          <div class="note-logo" data-pour="Un logo d'entreprise" hidden><p>Après l’envoi, votre messagerie s’ouvrira avec un mail déjà prêt&nbsp;: <strong>ajoutez-y votre logo en pièce jointe</strong>, si possible en SVG ou en PDF, sinon en PNG de grande taille.</p></div>
+          <label class="case-rgpd" for="r-accord" data-pour="Un nom|Un logo d'entreprise" hidden><input id="r-accord" name="Accord_affichage" type="checkbox" value="Oui" required disabled><span>J’accepte que ce nom ou ce logo soit affiché à l’intérieur des cabinets de santé. Je peux changer d’avis à tout moment en écrivant à contact@neotopia.fr.</span></label>
+          <label class="case-rgpd" for="r-invitation"><input id="r-invitation" name="Invitation" type="checkbox" value="Oui"><span>Je souhaite être invité(e) à l’inauguration et informé(e) des visites.</span></label>
+          <label class="case-rgpd" for="r-rgpd"><input id="r-rgpd" name="RGPD" type="checkbox" value="Politique de confidentialité lue" required><span>J’ai lu la <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité<span class="sr-only"> (nouvelle fenêtre)</span></a> et je sais que les informations de la partie 1 seront transmises au SDH pour établir mon reçu fiscal.</span></label>
+          <button class="bouton bouton-canard" type="submit">Envoyer le formulaire</button>
+          <p class="erreur" id="recu-erreur" role="alert" hidden>L’envoi n’a pas fonctionné. Réessayez dans un instant ou écrivez-nous à <a href="mailto:contact@neotopia.fr">contact@neotopia.fr</a>.</p>
         </form>
+        <!-- Affiché après l'envoi du formulaire -->
+        <div class="formulaire" id="recu-merci" tabindex="-1" hidden>
+          <h3>Merci, votre formulaire est bien envoyé&nbsp;!</h3>
+          <div id="suite-mail" hidden>
+            <p><strong>Dernière étape&nbsp;:</strong> <span id="suite-texte"></span></p>
+            <p><a class="bouton bouton-canard" id="lien-mail" href="mailto:contact@neotopia.fr">Ouvrir le mail</a></p>
+            <p>Rien ne s’ouvre&nbsp;? Écrivez-nous depuis votre messagerie à <strong>contact@neotopia.fr</strong>, avec pour objet «&nbsp;Transfert de mon nom ou du logo de mon entreprise&nbsp;».</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ===== Merci et porteurs ===== -->
+    <!-- ===== Porteurs ===== -->
     <section class="section fond-doux">
-      <div class="conteneur deux haut">
-        <div>
-          <h2>Notre merci</h2>
-          <ul>
-            <li>Votre nom ou le logo de votre entreprise sur un mur, à l’intérieur des cabinets de santé</li>
-            <li>Une visite possible</li>
-            <li>Une invitation à l’inauguration</li>
-          </ul>
-          <a class="bouton bouton-canard" href="merci-don.html">Indiquer mon nom ou mon logo</a>
-        </div>
-        <div>
-          <h2>Porté par</h2>
-          <p>Trois membres du conseil d’administration de Neotopia. Une question&nbsp;? Écrivez-nous à <a href="mailto:contact@neotopia.fr?subject=Don%20sant%C3%A9%20mobile">contact@neotopia.fr</a>.</p>
-          <ul class="porteurs">
-            <li><img src="images/equipe/elise.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Elise Josifoff</strong>Ostéopathe</li>
-            <li><img src="images/equipe/camille.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Camille Le Fur</strong>Pharmacienne</li>
-            <li><img src="images/equipe/julien.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Julien Crochart</strong>Président de TRICO</li>
-          </ul>
-        </div>
+      <div class="conteneur">
+        <h2>Porté par</h2>
+        <p>Trois membres du conseil d’administration de Neotopia. Une question&nbsp;? Écrivez-nous à <a href="mailto:contact@neotopia.fr?subject=Don%20sant%C3%A9%20mobile">contact@neotopia.fr</a>.</p>
+        <ul class="porteurs">
+          <li><img src="images/equipe/elise.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Elise Josifoff</strong>Ostéopathe</li>
+          <li><img src="images/equipe/camille.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Camille Le Fur</strong>Pharmacienne</li>
+          <li><img src="images/equipe/julien.jpg?v=3" alt="" width="480" height="480" loading="lazy"><strong>Julien Crochart</strong>Président de TRICO</li>
+        </ul>
       </div>
     </section>
   </main>
@@ -276,15 +307,44 @@
     (function () {
       /* Le message « reçu fiscal 2026 » disparaît le 31 décembre 2026 (heure de Paris) */
       if (Date.now() >= Date.parse('2026-12-31T00:00:00+01:00')) document.getElementById('urgence-2026').hidden = true;
-      /* Champs réservés aux entreprises */
-      var type = document.getElementById('r-type');
-      function ajuster() {
-        document.querySelectorAll('[data-entreprise]').forEach(function (b) {
-          b.hidden = type.value !== 'Entreprise';
-          b.querySelector('input').disabled = b.hidden;
-        });
+      /* Affiche seulement les champs utiles ; les champs masqués ne sont ni exigés ni envoyés */
+      var f = document.getElementById('formulaire-recu'), type = document.getElementById('r-type');
+      function montrer(b, oui) {
+        b.hidden = !oui;
+        b.querySelectorAll('input').forEach(function (i) { i.disabled = !oui; if (!oui && i.type === 'radio') i.checked = false; });
       }
-      type.addEventListener('change', ajuster);
+      function ajuster() {
+        document.querySelectorAll('[data-entreprise]').forEach(function (b) { montrer(b, type.value === 'Entreprise'); });
+        var c = f.querySelector('input[name="Affichage"]:checked:not(:disabled)'), v = c ? c.value : '';
+        document.querySelectorAll('[data-pour]').forEach(function (b) { montrer(b, b.getAttribute('data-pour').split('|').indexOf(v) >= 0); });
+      }
+      f.addEventListener('change', ajuster);
+      /* Envoi : le formulaire part d'abord chez Form.taxi, puis la messagerie du donateur s'ouvre */
+      function valeur(n) { var c = f.elements[n]; return c && !c.disabled ? c.value.trim() : ''; }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = f.querySelector('button[type="submit"]'), erreur = document.getElementById('recu-erreur');
+        if (b.disabled) return;
+        b.disabled = true; b.textContent = 'Envoi en cours…'; erreur.hidden = true;
+        fetch(f.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+          .then(function (rep) { return rep.json().then(function (d) { if (!rep.ok || !d.success) throw new Error('refus'); }); })
+          .then(function () {
+            var choix = f.querySelector('input[name="Affichage"]:checked').value, logo = choix === "Un logo d'entreprise";
+            var merci = document.getElementById('recu-merci');
+            f.hidden = true; merci.hidden = false; merci.focus();
+            if (choix === 'Rester anonyme') return;
+            var texte = 'Bonjour,\r\n\r\n' + (logo
+              ? 'Voici en pièce jointe le logo de mon entreprise, ' + valeur('Entreprise') + ', à afficher dans les cabinets de santé.\r\n\r\n(Pensez à joindre votre logo avant d’envoyer ce mail.)'
+              : 'Voici le nom à afficher dans les cabinets de santé : ' + valeur('Nom_a_afficher'))
+              + '\r\n\r\n' + valeur('Prenom') + ' ' + valeur('Nom');
+            var lien = 'mailto:contact@neotopia.fr?subject=' + encodeURIComponent('Transfert de mon nom ou du logo de mon entreprise') + '&body=' + encodeURIComponent(texte);
+            document.getElementById('suite-texte').textContent = logo ? 'ajoutez votre logo au mail qui s’ouvre, puis envoyez-le.' : 'envoyez-nous le mail qui s’ouvre avec le nom à afficher.';
+            document.getElementById('lien-mail').href = lien;
+            document.getElementById('suite-mail').hidden = false;
+            window.location.href = lien;
+          })
+          .catch(function () { if (!f.hidden) { erreur.hidden = false; b.disabled = false; b.textContent = 'Envoyer le formulaire'; } });
+      });
       window.addEventListener('pageshow', ajuster);
       /* Copier l'IBAN */
       document.getElementById('copier').addEventListener('click', function () {
